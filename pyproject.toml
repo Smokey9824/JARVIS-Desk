@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-assistant"
+version = "34.0.0"
+description = "A local-first voice assistant and heads-up display for Windows. Bring your own AI model."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["voice-assistant", "jarvis", "pyside6", "windows", "ai-assistant", "speech-recognition", "ollama", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Natural Language :: Hebrew",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Desktop Environment",
+]
+dependencies = [
+    "PySide6>=6.7",
+    "PySide6-Addons>=6.7",          # QtWebEngine for the interactive 3D globe
+    "psutil>=5.9",
+    "httpx>=0.27",
+    "websockets>=13.0",
+    "keyring>=25.0",
+    "sounddevice>=0.5",
+    "numpy>=1.26",
+    "Pillow>=10.0",
+    "send2trash>=1.8",
+    "vosk>=0.3.45",
+    "pyttsx3>=2.98",
+    "opencv-python>=4.8",           # local camera preview; frames never leave the PC
+    "pywin32>=306; platform_system == 'Windows'",
+    "pynvml>=11.5; platform_system == 'Windows'",
+    "wmi>=1.5; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+voice = ["faster-whisper>=1.1"]                    # offline multilingual transcription
+wakeword = ["openwakeword", "onnxruntime"]         # alternate "Hey Jarvis" backend
+dev = ["pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7"]
+docs = ["mkdocs-material>=9.5"]
+
+[project.gui-scripts]
+jarvis = "jarvis.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jarvis = ["ui/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]   # syntax errors and undefined names only; widen gradually
