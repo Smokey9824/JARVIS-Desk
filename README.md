@@ -1,7 +1,5 @@
 <div align="center">
 
-# JARVIS
-
 **A local-first voice assistant and heads-up display for Windows.**
 
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
