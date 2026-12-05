@@ -8,8 +8,6 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
-![UI](https://img.shields.io/badge/UI-PySide6-41cd52)
-![Tests](https://img.shields.io/badge/tests-pytest-0a9edc)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 [How to use](#how-to-use-start-every-request-with-jarvis) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [User Guide](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
