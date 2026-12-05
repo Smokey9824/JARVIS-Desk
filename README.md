@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="JARVIS" width="120">
-
 # JARVIS
 
 **A local-first voice assistant and heads-up display for Windows.**
