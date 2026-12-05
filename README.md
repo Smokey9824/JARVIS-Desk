@@ -2,6 +2,8 @@
 
 **A local-first voice assistant and heads-up display for Windows.**
 
+<img width="2400" height="680" alt="image" src="https://github.com/user-attachments/assets/57e6b5a1-1bd7-4e43-83ca-3ae52d8984b5" />
+
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
 
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
@@ -10,8 +12,6 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 ![Providers](https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI%20%7C%20Claude%20%7C%20Ollama%20%7C%20more-8a2be2)
 ![Tests](https://img.shields.io/badge/tests-pytest-0a9edc)
 ![License](https://img.shields.io/badge/license-MIT-green)
-<img width="2400" height="680" alt="image" src="https://github.com/user-attachments/assets/57e6b5a1-1bd7-4e43-83ca-3ae52d8984b5" />
-
 
 [How to use](#how-to-use-start-every-request-with-jarvis) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [User Guide](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
 
