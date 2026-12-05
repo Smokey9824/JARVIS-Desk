@@ -7,7 +7,6 @@
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
-![UI](https://img.shields.io/badge/UI-PySide6-41cd52)
 ![Providers](https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI%20%7C%20Claude%20%7C%20Ollama%20%7C%20more-8a2be2)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
