@@ -2,8 +2,6 @@
 
 **A local-first voice assistant and heads-up display for Windows.**
 
-<img width="2400" height="680" alt="image" src="https://github.com/user-attachments/assets/57e6b5a1-1bd7-4e43-83ca-3ae52d8984b5" />
-
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
 
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
