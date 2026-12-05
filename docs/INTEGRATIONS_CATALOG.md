@@ -1,0 +1,32 @@
+# Connected Apps catalogue and implementation notes
+
+Research snapshot: 30 November 2026. This list covers 14 common services from productivity, communication, developer, media, and meetings workflows. It is a bounded initial catalogue, not a claim that all Internet services are covered.
+
+## Services and authorization paths
+
+| Service | Desktop authentication | Official starting documentation |
+|---|---|---|
+| GitHub | Existing `gh` CLI / connector login in this JARVIS build. New standalone clients may use user-mediated OAuth device flow or scoped tokens. | [REST authentication](https://docs.github.com/rest/authentication/authenticating-to-the-rest-api), [OAuth device flow](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) |
+| Gmail | Existing build supports read-only IMAP, not Gmail OAuth. Gmail API needs a registered Google Desktop OAuth client and user consent; least-privilege scopes and verification rules apply. | [Native app OAuth](https://developers.google.com/identity/protocols/oauth2/native-app), [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) |
+| Google Calendar | Google Cloud project, enabled API, Desktop OAuth client, browser consent and loopback callback. | [Python quickstart](https://developers.google.com/calendar/api/quickstart/python), [Calendar scopes](https://developers.google.com/calendar/api/auth) |
+| Google Drive | Google Cloud project, enabled API and Desktop OAuth with PKCE. | [Python quickstart](https://developers.google.com/drive/api/quickstart/python), [OAuth native apps](https://developers.google.com/identity/protocols/oauth2/native-app) |
+| Microsoft Outlook / Calendar | Microsoft Entra app registration and delegated Microsoft Graph public-client OAuth (MSAL, PKCE or device flow). Tenant policy may require admin consent. | [Desktop sign-in](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-desktop-overview), [Mail API](https://learn.microsoft.com/en-us/graph/api/resources/mail-api-overview?view=graph-rest-1.0), [Calendar API](https://learn.microsoft.com/en-us/graph/api/resources/calendar?view=graph-rest-1.0) |
+| OneDrive | Entra registration and delegated Graph scopes such as `Files.Read`; PKCE and browser sign-in. | [OneDrive API](https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0), [permissions](https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/permissions_reference?view=odsp-graph-online) |
+| Slack | Slack app registration, workspace installation and minimal OAuth scopes; app redirect configuration and workspace approval are needed. | [OAuth v2](https://api.slack.com/authentication/oauth-v2), [app management](https://api.slack.com/apps) |
+| Discord | Bot or OAuth application registration and explicit installation. User-account automation is not an approved substitute; message content may require privileged intent approval. | [OAuth2](https://discord.com/developers/docs/topics/oauth2), [messages](https://discord.com/developers/docs/resources/message) |
+| Telegram Personal | MTProto requires an API ID/hash registered through `my.telegram.org` and user login; Bot API is a different model and cannot read a user's personal account. | [Obtaining API ID](https://core.telegram.org/api/obtaining_api_id), [API terms](https://core.telegram.org/api/terms), [Bot API](https://core.telegram.org/bots/api) |
+| Notion | Personal access token for one-user local tools or per-user OAuth. PAT capabilities and workspace sharing limit access. | [Tokens](https://developers.notion.com/guides/connections-and-tokens/overview), [authorization](https://developers.notion.com/guides/authorization/overview) |
+| Todoist | Personal API token for a local personal tool or registered OAuth app for per-user authorization. Scope and plan restrictions apply. | [API v1](https://developer.todoist.com/api/v1/), [authorization](https://developer.todoist.com/api/v1/authorization.md) |
+| Trello | API key + user token, or OAuth. Use scopes sparingly; a user token is sensitive. Native redirect configuration must be validated before release. | [Authorization](https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/), [OAuth 2](https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage/) |
+| Dropbox | Developer app plus OAuth PKCE, specifically suitable for a desktop client that cannot protect a client secret. | [OAuth guide](https://developers.dropbox.com/oauth-guide), [API getting started](https://www.dropbox.com/developers/reference/getting-started) |
+| Zoom | Marketplace OAuth app configured as a public client, PKCE, local loopback redirect and explicit user consent. | [PKCE for native apps](https://developers.zoom.us/docs/integrations/PKCE/), [OAuth](https://developers.zoom.us/docs/integrations/oauth/) |
+
+## Current JARVIS boundaries
+
+This build already has an existing GitHub login check through `gh` or a connector; optional read-only email via IMAP. These are not equivalent to Gmail OAuth or Telegram Personal API access.
+
+The settings UI lists popular API-capable services, but Google Calendar/Drive, Microsoft Graph, Slack, Discord, Telegram, Notion, Todoist, Trello, Dropbox, Zoom and Gmail OAuth are labelled **NOT CONNECTED** until their authorization and API actions are actually implemented. The UI must not imply that a listed service is already available. A production integration needs its own code path, narrow scopes, secure token storage, disconnect/revoke handling, and confirmation for writes or messaging. OAuth client identifiers, user consent, organization policy, rate limits, app review and service-specific fees/plan eligibility vary by provider; never assume they are preconfigured or universally free.
+
+## Security design constraints
+
+Desktop applications are public OAuth clients: never treat an embedded client secret as confidential. Prefer PKCE or a supported device flow, validate OAuth `state`, bind callbacks only to loopback, and retain only the tokens/scopes needed. Store tokens with the OS credential vault, not in `settings.json`, logs, source, or ZIP artifacts. Prefer read-only scopes until a user explicitly opts into writes. Require a clear confirmation before sending messages/emails, creating or changing calendar events, or modifying/deleting files/tasks. Do not automate personal Discord accounts; Telegram Bot API is not Telegram Personal access.
