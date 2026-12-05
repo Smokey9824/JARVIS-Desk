@@ -1,5 +1,7 @@
 <div align="center">
 
+<img width="2400" height="680" alt="image" src="https://github.com/user-attachments/assets/7b4d29da-6e39-4e52-a9a5-ff544a810c41" />
+
 **A local-first voice assistant and heads-up display for Windows.**
 
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
