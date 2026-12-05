@@ -10,6 +10,7 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+
 [How to use](#how-to-use-start-every-request-with-jarvis) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [User Guide](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
 
 </div>
