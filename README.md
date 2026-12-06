@@ -43,10 +43,10 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 
 https://github.com/user-attachments/assets/882d5a6e-55f5-4d64-9a41-912693d4c4db
 
-<div align="center">
-
 > [!TIP]
 > **We recommend downloading the video and watching it before you start.** It shows every step of the setup and how to talk to JARVIS, so you'll understand how it all works much faster.
+
+<div align="center">
 
 ### [⬇️ Download the tutorial video](https://github.com/Smokey9824/JARVIS-Desk/raw/main/docs/video/JARVIS-Desk-tutorial.mp4)
 
