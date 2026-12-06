@@ -39,7 +39,11 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 
 **Everything you need in 3 minutes:** installing, the setup wizard step by step, the HUD controls, and how to talk to JARVIS. Narrated by JARVIS itself.
 
-<a href="docs/video/JARVIS-Desk-tutorial.mp4"><img src="docs/images/tutorial-preview.gif" alt="Tutorial preview: click to watch the full video" width="760" /></a>
+</div>
+
+https://github.com/user-attachments/assets/882d5a6e-55f5-4d64-9a41-912693d4c4db
+
+<div align="center">
 
 > [!TIP]
 > **We recommend downloading the video and watching it before you start.** It shows every step of the setup and how to talk to JARVIS, so you'll understand how it all works much faster.
