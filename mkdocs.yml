@@ -1,0 +1,23 @@
+site_name: JARVIS Desk
+site_description: A local-first voice assistant and heads-up display for Windows.
+docs_dir: docs
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: cyan
+    accent: cyan
+  features:
+    - navigation.instant
+    - content.code.copy
+nav:
+  - User guide: USER_GUIDE.md
+  - Terms of use: TERMS.md
+  - Integrations: INTEGRATIONS_CATALOG.md
+  - Provider sources: providers-sources.md
+  - Wake word sources: wake-sources.md
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
