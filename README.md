@@ -43,7 +43,7 @@ JARVIS only answers spoken requests that **begin with the word JARVIS**, so it i
 
 ## User guide
 
-A step-by-step walkthrough, from installing JARVIS to talking to it every day.
+A step-by-step walkthrough with pictures, from installing JARVIS to talking to it every day.
 
 ### 1. Install
 
@@ -60,37 +60,104 @@ No administrator rights are needed to install. JARVIS installs for your user onl
 
 ### 2. The setup wizard (first launch)
 
-The first time JARVIS opens, a short wizard sets everything up. You can go **Back** at any step, and you can change every choice later in **Settings**.
+The first time JARVIS opens, a short wizard sets everything up. The orange numbers in each picture show what to click, in order. You can go **Back** at any step and change every choice later in **Settings**.
+
+#### Step 1 · Terms of use
+
+<p align="center"><img src="docs/images/guide-setup-1-terms.png" alt="Step 1: terms of use" width="640" /></p>
+
+1. Read the terms and tick **I have read and accept the terms of use**.
+2. Click **Next**.
+
+#### Step 2 · Choose your AI
+
+Pick **one** of the two options.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/setup-step1-terms.png" alt="Step 1: terms of use" /><br /><b>Step 1 · Terms of use.</b> Read and accept the terms.</td>
-<td width="50%" valign="top"><img src="docs/images/setup-step2-provider.png" alt="Step 2: choose your AI" /><br /><b>Step 2 · Choose your AI.</b> A <b>cloud AI</b> with an API key (fast, works on any PC), or a <b>local AI</b> that runs on your PC with Ollama (free and private, needs a strong PC). The wizard links to where you get each provider's key.</td>
+<td width="50%" valign="top"><img src="docs/images/guide-setup-2-cloud.png" alt="Cloud AI" /></td>
+<td width="50%" valign="top"><img src="docs/images/guide-setup-2-local.png" alt="Local AI" /></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/setup-step4-voice-input.png" alt="Step 4: voice input" /><br /><b>Step 4 · Voice input.</b> Choose the service that turns your speech into text. <b>Groq Whisper</b> is fast and has a free tier.</td>
-<td width="50%" valign="top"><img src="docs/images/setup-step6-voice.png" alt="Step 6: JARVIS voice" /><br /><b>Step 6 · JARVIS voice.</b> Paste a <a href="https://fish.audio">Fish Audio</a> API key and voice ID, or tick <b>Skip</b> to use the built-in Windows voice.</td>
+<td valign="top"><b>Cloud AI</b> (fast, works on any PC)
+<ol>
+<li>Select <b>Cloud AI</b>.</li>
+<li>Choose a <b>Provider</b> (Google Gemini, OpenAI, Claude, Groq…).</li>
+<li>Paste your <b>API key</b>. The blue link under the box opens the page where you get one.</li>
+<li>Pick a <b>Model</b> (the suggested one is fine).</li>
+<li>Click <b>Next</b>.</li>
+</ol></td>
+<td valign="top"><b>Local AI</b> (free and private, needs a strong PC)
+<ol>
+<li>Select <b>Local AI</b>.</li>
+<li>Pick a model. The list shows how much space and memory each one needs; pick a smaller one for a weaker PC.</li>
+<li>Click <b>Next</b>.</li>
+</ol></td>
 </tr>
 </table>
 
-- **Step 3 · Local AI** (only if you chose local): JARVIS installs **Ollama** and downloads the model for you, with a progress bar.
-- **Step 5 · Microphone:** pick your microphone (**Automatic** is recommended: it skips silent virtual microphones) and watch the level bar move while you talk. Windows asks for microphone permission only once.
-- **Step 7 · Ready:** click **Finish** and the HUD opens. Your keys are saved in Windows Credential Manager, never in a file.
+#### Step 3 · Local AI (only if you chose Local AI)
 
-<p align="center"><img src="docs/images/setup-step7-ready.png" alt="Step 7: ready" width="520" /></p>
+<p align="center"><img src="docs/images/guide-setup-3-local-ai.png" alt="Step 3: install local AI" width="640" /></p>
+
+1. Click **Install Ollama and download the model**. JARVIS installs Ollama for you; you don't need to download anything yourself.
+2. Wait for the progress bar to finish (a few minutes, depending on your connection), then click **Next**.
+
+#### Step 4 · Voice input
+
+<p align="center"><img src="docs/images/guide-setup-4-voice-input.png" alt="Step 4: voice input" width="640" /></p>
+
+1. Choose the **Service** that turns your speech into text. **Groq Whisper** is recommended: fast, accurate, with a free tier.
+2. Paste its **API key** (get a free one at [console.groq.com](https://console.groq.com/keys)).
+3. Click **Next**.
+
+#### Step 5 · Microphone and wake word
+
+<p align="center"><img src="docs/images/guide-setup-5-microphone.png" alt="Step 5: microphone" width="640" /></p>
+
+1. Choose your **Microphone**. **Automatic** is recommended: it skips silent virtual microphones such as Voicemod.
+2. Say something. The **Level** bar should move. If it doesn't, pick a different microphone.
+3. Keep **Wake on "Jarvis"** ticked, so saying "Jarvis" is enough.
+4. Keep **Listen for the wake word as soon as JARVIS starts** ticked, so you never have to press a button.
+
+Windows asks for microphone permission once; allow it.
+
+#### Step 6 · JARVIS's voice
+
+<p align="center"><img src="docs/images/guide-setup-6-voice.png" alt="Step 6: JARVIS voice" width="640" /></p>
+
+1. Paste a [Fish Audio](https://fish.audio) **API key**.
+2. Paste the **Voice ID** of the voice you like (it's on the voice's page on Fish Audio).
+3. Or tick **Skip** to use the built-in Windows voice. You can add Fish Audio later in Settings.
+
+#### Step 7 · Ready
+
+<p align="center"><img src="docs/images/guide-setup-7-ready.png" alt="Step 7: ready" width="640" /></p>
+
+1. Click **Finish**. The HUD opens and JARVIS is listening for its name. Your keys are saved in Windows Credential Manager, never in a file.
 
 ### 3. Get to know the HUD
 
-The main screen (pictured at the top of this page) is laid out like this:
+<p align="center"><img src="docs/images/guide-hud-controls.png" alt="The HUD controls" width="900" /></p>
+
+| # | Control | What it does |
+|---|---|---|
+| 1 | **WAKE** | Listens for "Jarvis". It turns on by itself when JARVIS starts (the button then says **WAKE ARMED**). |
+| 2 | **CONVERSE** | Starts a hands-free conversation without the wake word. While talking it becomes **END CHAT**. |
+| 3 | **RECORD** | Push-to-talk: click, say your request, then click again (or press **Ctrl+Space**) to send it. |
+| 4 | **MUTE VOICE** | Turns off every listening mode at once. Click again to unmute. |
+| 5 | **Chat box** | Type a request and press **Enter**. Typed requests never need the name. |
+| 6 | **SETTINGS** | Change your AI, keys, voice, microphone and permissions. |
+
+Also on the screen:
 
 | Area | What it shows |
 |---|---|
-| **Top bar** | The clock, plus **TELEMETRY**, **CLEAR** (clears the chat) and **SETTINGS**. |
-| **Status chips** | What is armed right now: microphone, screen, camera, PC control, GitHub and barge-in. |
 | **Energy core** (center) | JARVIS's state: **STANDING BY**, **LISTENING**, **PROCESSING** or **SPEAKING**. The rings show CPU, RAM and disk use. |
-| **Voice buttons** | **RECORD** (push-to-talk), **CONVERSE** (hands-free conversation), **WAKE** (wait for "Jarvis"), **LIVE SCREEN**, **CAMERA** and **MUTE VOICE**. |
-| **Command stream** | The conversation. Type in the box under it and press **Enter** or **SEND**. |
-| **Side panels** | Live CPU, memory and GPU telemetry, running processes, and the **Activity log**, which shows every step JARVIS takes. |
+| **Status chips** (top) | What is armed right now: microphone, screen, camera, PC control, GitHub and barge-in. |
+| **Command stream** | The conversation, above the chat box. **CLEAR** (top right) empties it. |
+| **Activity log** (bottom right) | Every step JARVIS takes, including what it heard. The first place to look when something goes wrong. |
+| **Side panels** | Live CPU, memory and GPU telemetry and running processes. |
 
 ### 4. Talk to JARVIS
 
@@ -125,7 +192,7 @@ More in [Example commands](#example-commands) below.
 
 ### 6. Settings
 
-Open **SETTINGS** in the top-right corner. Changes are saved when you click **Save** or close the window.
+Click **SETTINGS** (top right), choose a section on the left, change what you need, then click **Save** (closing the window also saves). After changing your AI or key, click **Test chat connection** to check it works.
 
 | Section | What you can change |
 |---|---|
@@ -139,10 +206,10 @@ Open **SETTINGS** in the top-right corner. Changes are saved when you click **Sa
 
 When a new version is released, JARVIS tells you the next time it starts:
 
-<p align="center"><img src="docs/images/update-available.png" alt="Update available window" width="480" /></p>
+<p align="center"><img src="docs/images/guide-update.png" alt="Update available window" width="480" /></p>
 
-- **Update now** downloads the new version, checks that the file is genuine, installs it and reopens JARVIS. Your settings, memory and keys are kept.
-- **Remind me later** closes the window; JARVIS asks again the next time it starts.
+1. **Update now** downloads the new version, checks that the file is genuine, installs it and reopens JARVIS. Your settings, memory and keys are kept.
+2. **Remind me later** closes the window; JARVIS asks again the next time it starts.
 
 To stop checking, untick **Settings → General → Check for updates when JARVIS starts**.
 
