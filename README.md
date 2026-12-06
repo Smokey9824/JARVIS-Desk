@@ -41,9 +41,12 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 
 <a href="docs/video/JARVIS-Desk-tutorial.mp4"><img src="docs/images/tutorial-preview.gif" alt="Tutorial preview: click to watch the full video" width="760" /></a>
 
-### [▶ Watch the full tutorial ](docs/video/JARVIS-Desk-tutorial.mp4)
+> [!TIP]
+> **We recommend downloading the video and watching it before you start.** It shows every step of the setup and how to talk to JARVIS, so you'll understand how it all works much faster.
 
-<sub>MP4 · 2:54 · 1080p</sub>
+### [⬇️ Download the tutorial video](https://github.com/Smokey9824/JARVIS-Desk/raw/main/docs/video/JARVIS-Desk-tutorial.mp4)
+
+<sub>MP4 · 2:54 · 1080p · 13.5 MB</sub>
 
 </div>
 
