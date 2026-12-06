@@ -6,12 +6,14 @@
 
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
 
-![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+![Version](https://img.shields.io/badge/version-1.0.0-00e5ff)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab)
 ![Providers](https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI%20%7C%20Claude%20%7C%20Ollama%20%7C%20more-8a2be2)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 
-[User guide](#user-guide) · [How to use](#how-to-use-start-every-request-with-jarvis) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [Full manual](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
+**[⬇️ Download](../../releases/latest)** · [How to use](#how-to-use-start-every-request-with-jarvis) · [User guide](#user-guide) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [Full manual](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -62,37 +64,24 @@ The first time JARVIS opens, a short wizard sets everything up. You can go **Bac
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/setup-step1-terms.png" alt="Step 1: terms of use" /></td>
-<td width="50%"><img src="docs/images/setup-step2-provider.png" alt="Step 2: choose your AI" /></td>
+<td width="50%" valign="top"><img src="docs/images/setup-step1-terms.png" alt="Step 1: terms of use" /><br /><b>Step 1 · Terms of use.</b> Read and accept the terms.</td>
+<td width="50%" valign="top"><img src="docs/images/setup-step2-provider.png" alt="Step 2: choose your AI" /><br /><b>Step 2 · Choose your AI.</b> A <b>cloud AI</b> with an API key (fast, works on any PC), or a <b>local AI</b> that runs on your PC with Ollama (free and private, needs a strong PC). The wizard links to where you get each provider's key.</td>
 </tr>
 <tr>
-<td><b>Step 1 · Terms of use.</b> Read and accept the terms.</td>
-<td><b>Step 2 · Choose your AI.</b> Use a <b>cloud AI</b> with an API key (fast, works on any PC), or a <b>local AI</b> that runs on your PC with Ollama (free and private, but needs a strong PC). The wizard links to the page where you get each provider's key.</td>
+<td width="50%" valign="top"><img src="docs/images/setup-step4-voice-input.png" alt="Step 4: voice input" /><br /><b>Step 4 · Voice input.</b> Choose the service that turns your speech into text. <b>Groq Whisper</b> is fast and has a free tier.</td>
+<td width="50%" valign="top"><img src="docs/images/setup-step6-voice.png" alt="Step 6: JARVIS voice" /><br /><b>Step 6 · JARVIS voice.</b> Paste a <a href="https://fish.audio">Fish Audio</a> API key and voice ID, or tick <b>Skip</b> to use the built-in Windows voice.</td>
 </tr>
 </table>
 
-**Step 3 · Local AI** (only if you chose local). JARVIS installs **Ollama** and downloads the model for you, with a progress bar. You don't need to install anything yourself.
+- **Step 3 · Local AI** (only if you chose local): JARVIS installs **Ollama** and downloads the model for you, with a progress bar.
+- **Step 5 · Microphone:** pick your microphone (**Automatic** is recommended: it skips silent virtual microphones) and watch the level bar move while you talk. Windows asks for microphone permission only once.
+- **Step 7 · Ready:** click **Finish** and the HUD opens. Your keys are saved in Windows Credential Manager, never in a file.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/setup-step4-voice-input.png" alt="Step 4: voice input" /></td>
-<td width="50%"><img src="docs/images/setup-step6-voice.png" alt="Step 6: JARVIS voice" /></td>
-</tr>
-<tr>
-<td><b>Step 4 · Voice input.</b> Choose the service that turns your speech into text. <b>Groq Whisper</b> is fast and has a free tier.</td>
-<td><b>Step 6 · JARVIS voice.</b> Paste a <a href="https://fish.audio">Fish Audio</a> API key and the ID of the voice you like, or tick <b>Skip</b> to use the built-in Windows voice.</td>
-</tr>
-</table>
-
-**Step 5 · Microphone.** Pick your microphone (**Automatic** is recommended: it skips silent virtual microphones) and watch the level bar move while you talk. Windows asks for microphone permission only once.
-
-<p align="center"><img src="docs/images/setup-step7-ready.png" alt="Step 7: ready" width="560" /></p>
-
-**Step 7 · Ready.** Click **Finish** and the HUD opens. Your keys are saved in Windows Credential Manager, never in a file.
+<p align="center"><img src="docs/images/setup-step7-ready.png" alt="Step 7: ready" width="520" /></p>
 
 ### 3. Get to know the HUD
 
-<p align="center"><img src="docs/images/hud.png" alt="The JARVIS HUD" width="900" /></p>
+The main screen (pictured at the top of this page) is laid out like this:
 
 | Area | What it shows |
 |---|---|
@@ -293,7 +282,7 @@ JARVIS is designed to be conservative about what it can do on its own.
 ├── .github/              # CI workflow, issue and pull request templates
 ├── assets/               # logo and images
 ├── docs/                 # full manual, screenshots, terms, provider and wake-word sources
-├── scripts/              # run.bat, install-voice.bat, build_exe.bat, build_installer.bat, PyInstaller spec, Inno Setup script
+├── scripts/              # run, install-voice, build_exe and build_installer scripts, PyInstaller spec, Inno Setup script
 ├── src/jarvis/
 │   ├── actions/          # action registry, intent matcher, planner, built-in actions
 │   ├── audio/            # microphone hub, wake word, capture, playback, local TTS
@@ -317,9 +306,8 @@ Adding a capability means registering one `Action` in `src/jarvis/actions/` with
 
 ```bash
 pip install -e ".[dev]"
-QT_QPA_PLATFORM=offscreen python -m pytest      # headless test run
+QT_QPA_PLATFORM=offscreen python -m pytest      # 600+ headless tests
 ruff check src tests                            # lint
-pre-commit install                              # optional: lint before every commit
 ```
 
 With `make` available: `make dev`, `make test`, `make lint`, `make docs`, `make build`, `make installer`.
