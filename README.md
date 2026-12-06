@@ -210,26 +210,26 @@ Python 3.11 or 3.12 with the `py` launcher.
 ```bat
 git clone https://github.com/<your-user>/<your-repo>.git
 cd <your-repo>
-run.bat
+scripts\run.bat
 ```
 
-`run.bat` creates a virtual environment, installs the dependencies from `requirements.txt`, and launches the app. Keep the console window open on first run so you can read any startup message. Manual install:
+`scripts\run.bat` creates a virtual environment, installs JARVIS and its dependencies from `pyproject.toml`, and launches the app. Keep the console window open on first run so you can read any startup message. Manual install:
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -e .
 python -m jarvis
 ```
 
 ### Build the EXE and installer yourself
 
 ```bat
-build_exe.bat
-build_installer.bat
+scripts\build_exe.bat
+scripts\build_installer.bat
 ```
 
-`build_exe.bat` runs PyInstaller with `jarvis.spec` and produces `dist\JARVIS\JARVIS.exe`. `build_installer.bat` packs it with [Inno Setup 6](https://jrsoftware.org/isinfo.php) into `dist\JARVIS-Desk-Setup.exe`, plus its `.sha256` checksum. Offline transcription (`faster-whisper`) is optional and is not bundled; users who want it can run from source with `install-voice.bat`.
+`build_exe.bat` runs PyInstaller with `scripts/jarvis.spec` and produces `dist\JARVIS\JARVIS.exe`. `build_installer.bat` packs it with [Inno Setup 6](https://jrsoftware.org/isinfo.php) into `dist\JARVIS-Desk-Setup.exe`, plus its `.sha256` checksum. Offline transcription (`faster-whisper`) is optional and is not bundled; users who want it can run from source with `scripts\install-voice.bat` (or `pip install -e ".[voice]"`).
 
 ### Where your data lives
 
@@ -278,7 +278,7 @@ JARVIS is designed to be conservative about what it can do on its own.
 
 - **Fixed action registry.** The model can only choose from registered actions; it cannot invent tools or run arbitrary code. Anything outside the registry is declined.
 - **Explicit permissions.** System actions require **Allow PC actions** in Settings. Sensitive actions (delete, uninstall, shutdown, shell commands) ask for confirmation first, unless you turn that off, and the status bar shows what is armed.
-- **No mouse or keyboard control.** JARVIS does not click, type, press shortcuts, or drive other apps. The only keys it can send are volume and media keys (`jarvis/system/mediakeys.py`).
+- **No mouse or keyboard control.** JARVIS does not click, type, press shortcuts, or drive other apps. The only keys it can send are volume and media keys (`src/jarvis/system/mediakeys.py`).
 - **Local-first media.** Camera and screen previews stay on the machine. A frame is sent to your chosen AI provider only when you ask a question about it, and is never written to disk.
 - **Secrets in the OS vault.** Keys live in Windows Credential Manager. Messages that look like API keys are blocked from being sent to the model.
 - **Memory is data, not instructions.** Stored memories and file contents are treated as untrusted text and are never allowed to override the assistant's rules.
@@ -293,7 +293,8 @@ JARVIS is designed to be conservative about what it can do on its own.
 ├── .github/              # CI workflow, issue and pull request templates
 ├── assets/               # logo and images
 ├── docs/                 # full manual, screenshots, terms, provider and wake-word sources
-├── jarvis/
+├── scripts/              # run.bat, install-voice.bat, build_exe.bat, build_installer.bat, PyInstaller spec, Inno Setup script
+├── src/jarvis/
 │   ├── actions/          # action registry, intent matcher, planner, built-in actions
 │   ├── audio/            # microphone hub, wake word, capture, playback, local TTS
 │   ├── providers/        # Gemini, OpenAI-compatible, Ollama, Fish Audio, Gemini Live
@@ -305,21 +306,23 @@ JARVIS is designed to be conservative about what it can do on its own.
 │   ├── config.py         # settings model
 │   └── version.py        # app version and update source
 ├── tests/                # pytest suite
-├── run.bat               # run from source
-├── build_exe.bat         # build dist\JARVIS\JARVIS.exe
-├── build_installer.bat   # build dist\JARVIS-Desk-Setup.exe
-├── jarvis.spec           # PyInstaller spec
-└── JARVIS-Desk.iss       # Inno Setup installer script
+├── pyproject.toml        # package metadata, dependencies, pytest and ruff config
+├── Makefile              # developer shortcuts
+└── mkdocs.yml            # documentation site
 ```
 
-Adding a capability means registering one `Action` in `jarvis/actions/` with a name, a description, typed parameters and a handler. The planner picks it up automatically.
+Adding a capability means registering one `Action` in `src/jarvis/actions/` with a name, a description, typed parameters and a handler. The planner picks it up automatically.
 
 ## Development
 
 ```bash
-pip install -r requirements.txt
+pip install -e ".[dev]"
 QT_QPA_PLATFORM=offscreen python -m pytest      # headless test run
+ruff check src tests                            # lint
+pre-commit install                              # optional: lint before every commit
 ```
+
+With `make` available: `make dev`, `make test`, `make lint`, `make docs`, `make build`, `make installer`.
 
 The tests use mocked HTTP, IMAP and system hooks. They never install or remove real software, touch your microphone, or need API keys. A few tests may fail on non-Windows systems because they exercise Windows-only or UI behavior.
 
@@ -327,9 +330,9 @@ The tests use mocked HTTP, IMAP and system hooks. They never install or remove r
 
 Installed copies check this repository's GitHub Releases at startup and offer the update.
 
-1. One-time: set `GITHUB_REPO = "owner/repository"` in [jarvis/version.py](jarvis/version.py). The repository must be public.
-2. Raise `__version__` in [jarvis/version.py](jarvis/version.py) (for example `1.0.0` → `1.0.1`). It is the only place the version lives; the installer reads it too.
-3. Run `build_exe.bat`, then `build_installer.bat`. They create `dist\JARVIS-Desk-Setup.exe` and `dist\JARVIS-Desk-Setup.exe.sha256`.
+1. One-time: set `GITHUB_REPO = "owner/repository"` in [src/jarvis/version.py](src/jarvis/version.py). The repository must be public.
+2. Raise `__version__` in [src/jarvis/version.py](src/jarvis/version.py) (for example `1.0.0` → `1.0.1`). It is the only place the version lives; the installer reads it too.
+3. Run `scripts\build_exe.bat`, then `scripts\build_installer.bat`. They create `dist\JARVIS-Desk-Setup.exe` and `dist\JARVIS-Desk-Setup.exe.sha256`.
 4. On GitHub, open **Releases → Draft a new release**, use the tag `v` + the version (for example `v1.0.1`), describe the changes (shown in the update window), attach both files and publish.
 
 Drafts and pre-releases are never offered.
