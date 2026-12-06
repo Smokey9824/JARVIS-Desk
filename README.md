@@ -41,7 +41,7 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 
 <a href="docs/video/JARVIS-Desk-tutorial.mp4"><img src="docs/images/tutorial-preview.gif" alt="Tutorial preview: click to watch the full video" width="760" /></a>
 
-### [▶ Watch the full tutorial with sound](docs/video/JARVIS-Desk-tutorial.mp4)
+### [▶ Watch the full tutorial ](docs/video/JARVIS-Desk-tutorial.mp4)
 
 <sub>MP4 · 2:54 · 1080p</sub>
 
