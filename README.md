@@ -392,8 +392,8 @@ A provider is never switched silently: if the one you chose fails, you see the e
 ## 🛠️ For developers
 
 ```bash
-git clone https://github.com/<your-user>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Smokey9824/JARVIS-Desk.git
+cd JARVIS-Desk
 pip install -e ".[dev]"
 python -m jarvis                                # run from source (or scripts\run.bat)
 QT_QPA_PLATFORM=offscreen python -m pytest      # 600+ headless tests
