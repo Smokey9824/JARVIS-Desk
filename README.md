@@ -6,14 +6,12 @@
 
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD. You choose the AI provider and decide which permissions it gets.
 
-![Version](https://img.shields.io/badge/version-1.0.0-00e5ff)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-lightgrey)
-![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776ab)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![Providers](https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI%20%7C%20Claude%20%7C%20Ollama%20%7C%20more-8a2be2)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 
-**[⬇️ Download](../../releases/latest)** · [How to use](#how-to-use-start-every-request-with-jarvis) · [User guide](#user-guide) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [Full manual](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
+[User guide](#user-guide) · [How to use](#how-to-use-start-every-request-with-jarvis) · [Features](#features) · [Quick start](#quick-start) · [Voice](#voice-and-wake-word) · [Commands](#example-commands) · [Security](#security-and-privacy-model) · [Development](#development) · [Full manual](docs/USER_GUIDE.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -64,24 +62,37 @@ The first time JARVIS opens, a short wizard sets everything up. You can go **Bac
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/setup-step1-terms.png" alt="Step 1: terms of use" /><br /><b>Step 1 · Terms of use.</b> Read and accept the terms.</td>
-<td width="50%" valign="top"><img src="docs/images/setup-step2-provider.png" alt="Step 2: choose your AI" /><br /><b>Step 2 · Choose your AI.</b> A <b>cloud AI</b> with an API key (fast, works on any PC), or a <b>local AI</b> that runs on your PC with Ollama (free and private, needs a strong PC). The wizard links to where you get each provider's key.</td>
+<td width="50%"><img src="docs/images/setup-step1-terms.png" alt="Step 1: terms of use" /></td>
+<td width="50%"><img src="docs/images/setup-step2-provider.png" alt="Step 2: choose your AI" /></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/setup-step4-voice-input.png" alt="Step 4: voice input" /><br /><b>Step 4 · Voice input.</b> Choose the service that turns your speech into text. <b>Groq Whisper</b> is fast and has a free tier.</td>
-<td width="50%" valign="top"><img src="docs/images/setup-step6-voice.png" alt="Step 6: JARVIS voice" /><br /><b>Step 6 · JARVIS voice.</b> Paste a <a href="https://fish.audio">Fish Audio</a> API key and voice ID, or tick <b>Skip</b> to use the built-in Windows voice.</td>
+<td><b>Step 1 · Terms of use.</b> Read and accept the terms.</td>
+<td><b>Step 2 · Choose your AI.</b> Use a <b>cloud AI</b> with an API key (fast, works on any PC), or a <b>local AI</b> that runs on your PC with Ollama (free and private, but needs a strong PC). The wizard links to the page where you get each provider's key.</td>
 </tr>
 </table>
 
-- **Step 3 · Local AI** (only if you chose local): JARVIS installs **Ollama** and downloads the model for you, with a progress bar.
-- **Step 5 · Microphone:** pick your microphone (**Automatic** is recommended: it skips silent virtual microphones) and watch the level bar move while you talk. Windows asks for microphone permission only once.
-- **Step 7 · Ready:** click **Finish** and the HUD opens. Your keys are saved in Windows Credential Manager, never in a file.
+**Step 3 · Local AI** (only if you chose local). JARVIS installs **Ollama** and downloads the model for you, with a progress bar. You don't need to install anything yourself.
 
-<p align="center"><img src="docs/images/setup-step7-ready.png" alt="Step 7: ready" width="520" /></p>
+<table>
+<tr>
+<td width="50%"><img src="docs/images/setup-step4-voice-input.png" alt="Step 4: voice input" /></td>
+<td width="50%"><img src="docs/images/setup-step6-voice.png" alt="Step 6: JARVIS voice" /></td>
+</tr>
+<tr>
+<td><b>Step 4 · Voice input.</b> Choose the service that turns your speech into text. <b>Groq Whisper</b> is fast and has a free tier.</td>
+<td><b>Step 6 · JARVIS voice.</b> Paste a <a href="https://fish.audio">Fish Audio</a> API key and the ID of the voice you like, or tick <b>Skip</b> to use the built-in Windows voice.</td>
+</tr>
+</table>
+
+**Step 5 · Microphone.** Pick your microphone (**Automatic** is recommended: it skips silent virtual microphones) and watch the level bar move while you talk. Windows asks for microphone permission only once.
+
+<p align="center"><img src="docs/images/setup-step7-ready.png" alt="Step 7: ready" width="560" /></p>
+
+**Step 7 · Ready.** Click **Finish** and the HUD opens. Your keys are saved in Windows Credential Manager, never in a file.
 
 ### 3. Get to know the HUD
 
-The main screen (pictured at the top of this page) is laid out like this:
+<p align="center"><img src="docs/images/hud.png" alt="The JARVIS HUD" width="900" /></p>
 
 | Area | What it shows |
 |---|---|
@@ -199,26 +210,26 @@ Python 3.11 or 3.12 with the `py` launcher.
 ```bat
 git clone https://github.com/<your-user>/<your-repo>.git
 cd <your-repo>
-scripts\run.bat
+run.bat
 ```
 
-`scripts\run.bat` creates a virtual environment, installs JARVIS and its dependencies from `pyproject.toml`, and launches the app. Keep the console window open on first run so you can read any startup message. Manual install:
+`run.bat` creates a virtual environment, installs the dependencies from `requirements.txt`, and launches the app. Keep the console window open on first run so you can read any startup message. Manual install:
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-pip install -e .
+pip install -r requirements.txt
 python -m jarvis
 ```
 
 ### Build the EXE and installer yourself
 
 ```bat
-scripts\build_exe.bat
-scripts\build_installer.bat
+build_exe.bat
+build_installer.bat
 ```
 
-`build_exe.bat` runs PyInstaller with `scripts/jarvis.spec` and produces `dist\JARVIS\JARVIS.exe`. `build_installer.bat` packs it with [Inno Setup 6](https://jrsoftware.org/isinfo.php) into `dist\JARVIS-Desk-Setup.exe`, plus its `.sha256` checksum. Offline transcription (`faster-whisper`) is optional and is not bundled; users who want it can run from source with `scripts\install-voice.bat` (or `pip install -e ".[voice]"`).
+`build_exe.bat` runs PyInstaller with `jarvis.spec` and produces `dist\JARVIS\JARVIS.exe`. `build_installer.bat` packs it with [Inno Setup 6](https://jrsoftware.org/isinfo.php) into `dist\JARVIS-Desk-Setup.exe`, plus its `.sha256` checksum. Offline transcription (`faster-whisper`) is optional and is not bundled; users who want it can run from source with `install-voice.bat`.
 
 ### Where your data lives
 
@@ -267,7 +278,7 @@ JARVIS is designed to be conservative about what it can do on its own.
 
 - **Fixed action registry.** The model can only choose from registered actions; it cannot invent tools or run arbitrary code. Anything outside the registry is declined.
 - **Explicit permissions.** System actions require **Allow PC actions** in Settings. Sensitive actions (delete, uninstall, shutdown, shell commands) ask for confirmation first, unless you turn that off, and the status bar shows what is armed.
-- **No mouse or keyboard control.** JARVIS does not click, type, press shortcuts, or drive other apps. The only keys it can send are volume and media keys (`src/jarvis/system/mediakeys.py`).
+- **No mouse or keyboard control.** JARVIS does not click, type, press shortcuts, or drive other apps. The only keys it can send are volume and media keys (`jarvis/system/mediakeys.py`).
 - **Local-first media.** Camera and screen previews stay on the machine. A frame is sent to your chosen AI provider only when you ask a question about it, and is never written to disk.
 - **Secrets in the OS vault.** Keys live in Windows Credential Manager. Messages that look like API keys are blocked from being sent to the model.
 - **Memory is data, not instructions.** Stored memories and file contents are treated as untrusted text and are never allowed to override the assistant's rules.
@@ -282,8 +293,7 @@ JARVIS is designed to be conservative about what it can do on its own.
 ├── .github/              # CI workflow, issue and pull request templates
 ├── assets/               # logo and images
 ├── docs/                 # full manual, screenshots, terms, provider and wake-word sources
-├── scripts/              # run, install-voice, build_exe and build_installer scripts, PyInstaller spec, Inno Setup script
-├── src/jarvis/
+├── jarvis/
 │   ├── actions/          # action registry, intent matcher, planner, built-in actions
 │   ├── audio/            # microphone hub, wake word, capture, playback, local TTS
 │   ├── providers/        # Gemini, OpenAI-compatible, Ollama, Fish Audio, Gemini Live
@@ -295,22 +305,21 @@ JARVIS is designed to be conservative about what it can do on its own.
 │   ├── config.py         # settings model
 │   └── version.py        # app version and update source
 ├── tests/                # pytest suite
-├── pyproject.toml        # package metadata, dependencies, pytest and ruff config
-├── Makefile              # developer shortcuts
-└── mkdocs.yml            # documentation site
+├── run.bat               # run from source
+├── build_exe.bat         # build dist\JARVIS\JARVIS.exe
+├── build_installer.bat   # build dist\JARVIS-Desk-Setup.exe
+├── jarvis.spec           # PyInstaller spec
+└── JARVIS-Desk.iss       # Inno Setup installer script
 ```
 
-Adding a capability means registering one `Action` in `src/jarvis/actions/` with a name, a description, typed parameters and a handler. The planner picks it up automatically.
+Adding a capability means registering one `Action` in `jarvis/actions/` with a name, a description, typed parameters and a handler. The planner picks it up automatically.
 
 ## Development
 
 ```bash
-pip install -e ".[dev]"
-QT_QPA_PLATFORM=offscreen python -m pytest      # 600+ headless tests
-ruff check src tests                            # lint
+pip install -r requirements.txt
+QT_QPA_PLATFORM=offscreen python -m pytest      # headless test run
 ```
-
-With `make` available: `make dev`, `make test`, `make lint`, `make docs`, `make build`, `make installer`.
 
 The tests use mocked HTTP, IMAP and system hooks. They never install or remove real software, touch your microphone, or need API keys. A few tests may fail on non-Windows systems because they exercise Windows-only or UI behavior.
 
@@ -318,9 +327,9 @@ The tests use mocked HTTP, IMAP and system hooks. They never install or remove r
 
 Installed copies check this repository's GitHub Releases at startup and offer the update.
 
-1. One-time: set `GITHUB_REPO = "owner/repository"` in [src/jarvis/version.py](src/jarvis/version.py). The repository must be public.
-2. Raise `__version__` in [src/jarvis/version.py](src/jarvis/version.py) (for example `1.0.0` → `1.0.1`). It is the only place the version lives; the installer reads it too.
-3. Run `scripts\build_exe.bat`, then `scripts\build_installer.bat`. They create `dist\JARVIS-Desk-Setup.exe` and `dist\JARVIS-Desk-Setup.exe.sha256`.
+1. One-time: set `GITHUB_REPO = "owner/repository"` in [jarvis/version.py](jarvis/version.py). The repository must be public.
+2. Raise `__version__` in [jarvis/version.py](jarvis/version.py) (for example `1.0.0` → `1.0.1`). It is the only place the version lives; the installer reads it too.
+3. Run `build_exe.bat`, then `build_installer.bat`. They create `dist\JARVIS-Desk-Setup.exe` and `dist\JARVIS-Desk-Setup.exe.sha256`.
 4. On GitHub, open **Releases → Draft a new release**, use the tag `v` + the version (for example `v1.0.1`), describe the changes (shown in the update window), attach both files and publish.
 
 Drafts and pre-releases are never offered.
