@@ -2,7 +2,6 @@
 
 <img width="2400" height="680" alt="JARVIS Desk" src="https://github.com/user-attachments/assets/7b4d29da-6e39-4e52-a9a5-ff544a810c41" />
 
-# Your PC. Your voice. Your AI.
 
 **A local-first voice assistant and heads-up display for Windows.**<br />
 Talk to your PC, search the live web, read the world news, manage files and projects, and keep a long-term memory, all from a single HUD.
