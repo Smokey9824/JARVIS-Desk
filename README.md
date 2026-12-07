@@ -24,6 +24,12 @@ Talk to your PC, search the live web, read the world news, manage files and proj
 
 ### [⬇️ Download for Windows](../../releases/latest) &nbsp;&nbsp;|&nbsp;&nbsp; [🎬 Watch the tutorial](#-watch-the-tutorial) &nbsp;&nbsp;|&nbsp;&nbsp; [📖 Step-by-step guide](#-step-by-step-guide)
 
+**or install from the terminal:**
+
+```powershell
+winget install jarvis-desk
+```
+
 <br />
 
 <img src="docs/images/hud.png" alt="The JARVIS HUD" width="920" />
@@ -116,6 +122,14 @@ Start every spoken request with **"Jarvis"**. Requests that don't begin with the
 ## 📖 Step-by-step guide
 
 ### 1️⃣ Install
+
+**Fastest way:** open PowerShell or Windows Terminal and run:
+
+```powershell
+winget install jarvis-desk
+```
+
+This downloads and installs JARVIS Desk for you. Prefer the classic way? Follow the steps below.
 
 1. Download **`JARVIS-Desk-Setup.exe`** from the [latest release](../../releases/latest).
 2. Run it. If SmartScreen warns about an unsigned app, choose **More info → Run anyway**.
