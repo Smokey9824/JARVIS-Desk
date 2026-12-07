@@ -18,7 +18,7 @@ reads the news and remembers what matters, all from a sci-fi heads-up display.
 
 <a href="../../releases/latest"><img src="https://img.shields.io/badge/⬇️_Download_for_Windows-00e5ff?style=for-the-badge&labelColor=0b1520" height="44" alt="Download for Windows" /></a>
 
-or in a terminal: `winget install jarvis-desk`
+or in a terminal: `winget install Smokey9824.JARVISDesk`
 
 <br />
 
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/882d5a6e-55f5-4d64-9a41-912693d4c4db
 **Option 1: winget** (fastest). Open PowerShell or Windows Terminal and run:
 
 ```powershell
-winget install jarvis-desk
+winget install Smokey9824.JARVISDesk
 ```
 
 **Option 2: installer.** Download **`JARVIS-Desk-Setup.exe`** from the [latest release](../../releases/latest) and run it.
