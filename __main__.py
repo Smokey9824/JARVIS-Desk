@@ -57,7 +57,7 @@ def main() -> int:
     app.setApplicationName("JARVIS")
     if ICON_PATH.is_file():
         app.setWindowIcon(QIcon(str(ICON_PATH)))
-    app.setStyleSheet(theme.QSS)
+    theme.apply(app)
     # First launch: terms, provider, keys, microphone and voice. Exiting the wizard exits JARVIS.
     if not run_setup_if_needed():
         return 0
