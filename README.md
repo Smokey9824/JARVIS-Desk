@@ -10,7 +10,6 @@ reads the news and remembers what matters, all from a sci-fi heads-up display.
 [![Version](https://img.shields.io/badge/version-1.0.0-00e5ff?style=for-the-badge)](../../releases/latest)
 [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/Smokey9824/JARVIS-Desk?style=for-the-badge&color=f5c518&logo=github)](../../stargazers)
 
 <a href="../../releases/latest"><img src="https://img.shields.io/badge/⬇️_Download_for_Windows-00e5ff?style=for-the-badge&labelColor=0b1520" height="44" alt="Download for Windows" /></a>
 
