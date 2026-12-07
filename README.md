@@ -86,7 +86,7 @@ Start every spoken request with **"Jarvis"**. Anything that doesn't start with t
 | 🔊 *Jarvis, volume up* · *next track* | Controls media |
 | 🧠 *Jarvis, remember that my monitor is 4K* | Saves it to long-term memory |
 | 👁️ *Jarvis, look at my screen* | Describes what's on screen |
-| 🌦️ *Jarvis, what's the weather in Tel Aviv tomorrow?* | Live answer from the web |
+| 🌦️ *Jarvis, what's the weather in new york tomorrow?* | Live answer from the web |
 
 > [!TIP]
 > - Say it **in one breath**, or say "Jarvis", wait for *"Hello, Boss."*, then ask.
