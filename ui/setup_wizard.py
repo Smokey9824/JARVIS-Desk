@@ -116,6 +116,7 @@ class SetupWizard(QDialog):
         self.back_btn = QPushButton("Back")
         self.next_btn = QPushButton("Next")
         self.next_btn.setDefault(True)
+        self.next_btn.setObjectName("primary")
         self.exit_btn.clicked.connect(self.reject)
         self.back_btn.clicked.connect(self._back)
         self.next_btn.clicked.connect(self._next)
@@ -142,6 +143,9 @@ class SetupWizard(QDialog):
         lay.addWidget(_title("Choose your AI"))
         self.mode_cloud = QRadioButton("Cloud AI: use an API key (fast, works on any PC)")
         self.mode_local = QRadioButton("Local AI: runs on this PC with Ollama (free and private, needs a strong PC)")
+        for choice in (self.mode_cloud, self.mode_local):
+            choice.setObjectName("choice")
+            choice.setCursor(Qt.PointingHandCursor)
         group = QButtonGroup(self)
         group.addButton(self.mode_cloud)
         group.addButton(self.mode_local)
