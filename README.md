@@ -234,7 +234,3 @@ Ideas, bug reports and pull requests are welcome in [Issues](../../issues). Keep
 <div align="center">
 
 **⭐ If JARVIS is useful to you, a star helps others find it.**
-
-<sub>Built with <a href="https://doc.qt.io/qtforpython-6/">PySide6</a>, <a href="https://alphacephei.com/vosk/">Vosk</a>, <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a>, <a href="https://ollama.com/">Ollama</a> and <a href="https://jrsoftware.org/isinfo.php">Inno Setup</a>.</sub>
-
-</div>
