@@ -72,4 +72,36 @@ QProgressBar {{ background: #07131c; border: 1px solid {EDGE}; border-radius: 3p
 QProgressBar::chunk {{ background: {TEAL}; border-radius: 2px; }}
 QToolTip {{ background: {PANEL_SOLID}; color: {TEXT}; border: 1px solid {CYAN}; padding: 7px; }}
 QMessageBox {{ background: {BG2}; }}
+QTabWidget, QStackedWidget {{ background: transparent; }}
+QTabWidget::pane {{ background: rgba(8,22,32,225); border: 1px solid {EDGE}; border-radius: 8px; top: 0; }}
+QRadioButton {{ spacing: 10px; padding: 4px; }}
+QRadioButton::indicator {{ width: 16px; height: 16px; border: 2px solid {EDGE_HI}; border-radius: 9px; background: #09151e; }}
+QRadioButton::indicator:checked {{ background: {CYAN}; border-color: {CYAN}; }}
+QRadioButton#choice {{ font-size: 15px; font-weight: 600; padding: 14px 16px; border: 2px solid {EDGE};
+  border-radius: 9px; background: rgba(8,24,38,235); }}
+QRadioButton#choice:hover {{ border-color: {EDGE_HI}; background: rgba(14,46,62,235); }}
+QRadioButton#choice:checked {{ border-color: {CYAN}; background: rgba(20,78,101,235); color: #ffffff; }}
+QPushButton#primary:hover {{ background: #1d5664; }}
+QPushButton:default {{ border-color: {CYAN}; background: #143b46; }}
 """
+
+
+def apply(app) -> None:
+    """Dark palette + Fusion style, so Windows light mode never paints white behind the HUD styles."""
+    from PySide6.QtGui import QColor, QPalette
+    app.setStyle("Fusion")
+    R = QPalette.ColorRole
+    pal = QPalette()
+    roles = {
+        R.Window: BG, R.WindowText: TEXT, R.Base: "#04101b",
+        R.AlternateBase: BG2, R.Button: "#0a1d2d", R.ButtonText: TEXT,
+        R.Text: TEXT, R.ToolTipBase: PANEL_SOLID, R.ToolTipText: TEXT,
+        R.PlaceholderText: MUTED, R.Highlight: "#28576b", R.HighlightedText: "#ffffff",
+        R.Link: CYAN, R.BrightText: CYAN,
+    }
+    for role, color in roles.items():
+        pal.setColor(role, QColor(color))
+    for role in (R.WindowText, R.Text, R.ButtonText):
+        pal.setColor(QPalette.ColorGroup.Disabled, role, QColor("#718791"))
+    app.setPalette(pal)
+    app.setStyleSheet(QSS)
