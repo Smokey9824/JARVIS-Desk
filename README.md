@@ -52,8 +52,16 @@ winget install jarvis-desk
 
 **Option 2: installer.** Download **`JARVIS-Desk-Setup.exe`** from the [latest release](../../releases/latest) and run it.
 
+> [!WARNING]
+> **Seeing "Windows protected your PC"?** That's normal. Windows shows it for new apps that aren't code-signed yet. Click **More info → Run anyway**. JARVIS is open source, so you can read every line of code here. (Installing with `winget` usually skips this screen.)
+
+<details>
+<summary>Show me where to click</summary>
+<br>
+<img src="docs/images/smartscreen.png" width="420" alt="SmartScreen: click More info, then Run anyway">
+</details>
+
 > [!NOTE]
-> - If SmartScreen warns about an unsigned app, choose **More info → Run anyway**.
 > - No administrator rights are needed; JARVIS installs for your user only and can be removed from **Settings → Apps**.
 > - On first launch a short **setup wizard** opens. It takes about two minutes; see the [setup guide](#-setup-guide) below.
 
