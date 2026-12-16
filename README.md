@@ -33,11 +33,6 @@ https://github.com/user-attachments/assets/882d5a6e-55f5-4d64-9a41-912693d4c4db
 
 **Installer:** download **`JARVIS-Desk-Setup.exe`** from the [latest release](../../releases/latest) and run it.
 
-**winget:** in PowerShell or Windows Terminal, run:
-
-```powershell
-winget install Smokey9824.JARVISDesk
-```
 
 No administrator rights are needed. JARVIS installs for your user only and can be removed from **Settings → Apps**.
 
